@@ -1,3 +1,5 @@
+"""One-line entry: a wallet the day after payday."""
+
 import os
 
 LINE = (
@@ -6,15 +8,27 @@ LINE = (
     "Friday' — three Fridays ago. I have Rp100k left."
 )
 
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = "/output/entry.txt"
+
+
+def write_entry():
+    """Best-effort write of the line for judges that read /output."""
+    try:
+        os.makedirs(OUTPUT_DIR, exist_ok=True)
+        with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
+            handle.write(LINE)
+    except OSError:
+        # Printing is the primary output; a read-only /output is fine.
+        pass
+
 
 def main():
+    # The bounty caps the entry at 200 characters; fail loudly if a
+    # future edit ever pushes the line over that limit.
+    assert len(LINE) <= 200, f"line is {len(LINE)} chars, limit is 200"
     print(LINE)
-    try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as f:
-            f.write(LINE)
-    except OSError:
-        pass
+    write_entry()
 
 
 if __name__ == "__main__":
